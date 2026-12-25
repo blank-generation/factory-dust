@@ -13,25 +13,26 @@ This is the shared execution board. Update it when claiming, handing off, blocki
 
 ## Work Packages
 
-| ID    | Package                       | Status | Owner                     | Depends On                 | Branch/Worktree   | Last Update | Notes                                                                                        |
-| ----- | ----------------------------- | ------ | ------------------------- | -------------------------- | ----------------- | ----------- | -------------------------------------------------------------------------------------------- |
-| FC-00 | Repository skeleton           | done   | OpenCode (integration)    | -                          | current workspace | 2026-09-26  | All quality gates pass                                                                       |
-| FC-01 | Domain and protocol contracts | done   | OpenCode (integration)    | FC-00                      | current workspace | 2026-09-26  | Schemas and ports frozen                                                                     |
-| FC-02 | Configuration and policy      | done   | OpenCode (integration)    | FC-01                      | current workspace | 2026-09-26  | Operator policy and loader complete                                                          |
-| FC-03 | Persistence and event store   | done   | persistence agent         | FC-01                      | current workspace | 2026-09-26  | SQLite repositories and migration complete                                                   |
-| FC-04 | Workspace manager             | done   | workspace agent           | FC-01                      | current workspace | 2026-09-26  | Git worktree lifecycle and snapshots complete                                                |
-| FC-05 | Tool runtime and path policy  | done   | tools agent               | FC-01, FC-04               | current workspace | 2026-09-27  | Constrained tools and verification complete                                                  |
-| FC-06 | Model gateway                 | done   | model agent               | FC-01                      | current workspace | 2026-09-26  | Chat Completions adapters and fake complete                                                  |
-| FC-07 | Agent roles                   | done   | roles agent               | FC-01, FC-06               | current workspace | 2026-09-27  | Bounded planner/worker/reviewer roles complete                                               |
-| FC-08 | Orchestration and runner      | done   | OpenCode (integration)    | FC-03, FC-04, FC-05, FC-07 | current workspace | 2026-09-27  | Task service, workflow, and runner complete                                                  |
-| FC-09 | HTTP API                      | done   | OpenCode (integration)    | FC-01, FC-02, FC-03, FC-08 | current workspace | 2026-09-28  | Four endpoints, shared schemas, loopback listener, and API tests complete                    |
-| FC-10 | CLI                           | done   | OpenCode (integration)    | FC-09                      | current workspace | 2026-09-28  | HTTP-only commands and compiled entry point verified                                         |
-| FC-11 | End-to-end acceptance         | done   | OpenCode (integration)    | FC-00 through FC-10        | current workspace | 2026-09-28  | Real DeepSeek + LM Studio milestone passed 5/5; composition, E2E, runbook complete           |
-| FC-12 | Local web UI (post-v0.1)      | done   | OpenCode (integration)    | FC-09                      | current workspace | 2026-09-29  | Static API-client UI at `/`; adds `GET /tasks`, `GET /repositories`, `TaskService.listTasks` |
-| FC-13 | Bounded workspace snapshots   | done   | OpenCode (integration)    | FC-04, FC-08               | current workspace | 2026-10-06  | Git output and streamed untracked-file hashing are bounded by persisted task budgets         |
-| FC-14 | Stage-level crash resume      | done   | Claude Code (integration) | FC-08, FC-13               | current workspace | 2026-10-13  | D-029: interrupted tasks resume at their stage start; supersedes D-010 startup blocking      |
-| FC-15 | Open-source release blockers  | done   | Claude Code (integration) | FC-14                      | current workspace | 2026-12-25  | License, README, D-030, and `edit_file` literal replacement                                  |
-| FC-16 | Rename to Factory Dust        | done   | Claude Code (integration) | FC-15                      | current workspace | 2026-12-25  | D-031                                                                                        |
+| ID    | Package                                  | Status | Owner                     | Depends On                 | Branch/Worktree   | Last Update | Notes                                                                                        |
+| ----- | ---------------------------------------- | ------ | ------------------------- | -------------------------- | ----------------- | ----------- | -------------------------------------------------------------------------------------------- |
+| FC-00 | Repository skeleton                      | done   | OpenCode (integration)    | -                          | current workspace | 2026-09-26  | All quality gates pass                                                                       |
+| FC-01 | Domain and protocol contracts            | done   | OpenCode (integration)    | FC-00                      | current workspace | 2026-09-26  | Schemas and ports frozen                                                                     |
+| FC-02 | Configuration and policy                 | done   | OpenCode (integration)    | FC-01                      | current workspace | 2026-09-26  | Operator policy and loader complete                                                          |
+| FC-03 | Persistence and event store              | done   | persistence agent         | FC-01                      | current workspace | 2026-09-26  | SQLite repositories and migration complete                                                   |
+| FC-04 | Workspace manager                        | done   | workspace agent           | FC-01                      | current workspace | 2026-09-26  | Git worktree lifecycle and snapshots complete                                                |
+| FC-05 | Tool runtime and path policy             | done   | tools agent               | FC-01, FC-04               | current workspace | 2026-09-27  | Constrained tools and verification complete                                                  |
+| FC-06 | Model gateway                            | done   | model agent               | FC-01                      | current workspace | 2026-09-26  | Chat Completions adapters and fake complete                                                  |
+| FC-07 | Agent roles                              | done   | roles agent               | FC-01, FC-06               | current workspace | 2026-09-27  | Bounded planner/worker/reviewer roles complete                                               |
+| FC-08 | Orchestration and runner                 | done   | OpenCode (integration)    | FC-03, FC-04, FC-05, FC-07 | current workspace | 2026-09-27  | Task service, workflow, and runner complete                                                  |
+| FC-09 | HTTP API                                 | done   | OpenCode (integration)    | FC-01, FC-02, FC-03, FC-08 | current workspace | 2026-09-28  | Four endpoints, shared schemas, loopback listener, and API tests complete                    |
+| FC-10 | CLI                                      | done   | OpenCode (integration)    | FC-09                      | current workspace | 2026-09-28  | HTTP-only commands and compiled entry point verified                                         |
+| FC-11 | End-to-end acceptance                    | done   | OpenCode (integration)    | FC-00 through FC-10        | current workspace | 2026-09-28  | Real DeepSeek + LM Studio milestone passed 5/5; composition, E2E, runbook complete           |
+| FC-12 | Local web UI (post-v0.1)                 | done   | OpenCode (integration)    | FC-09                      | current workspace | 2026-09-29  | Static API-client UI at `/`; adds `GET /tasks`, `GET /repositories`, `TaskService.listTasks` |
+| FC-13 | Bounded workspace snapshots              | done   | OpenCode (integration)    | FC-04, FC-08               | current workspace | 2026-10-06  | Git output and streamed untracked-file hashing are bounded by persisted task budgets         |
+| FC-14 | Stage-level crash resume                 | done   | Claude Code (integration) | FC-08, FC-13               | current workspace | 2026-10-13  | D-029: interrupted tasks resume at their stage start; supersedes D-010 startup blocking      |
+| FC-15 | Open-source release blockers             | done   | Claude Code (integration) | FC-14                      | current workspace | 2026-12-25  | License, README, D-030, and `edit_file` literal replacement                                  |
+| FC-16 | Rename to Factory Dust                   | done   | Claude Code (integration) | FC-15                      | current workspace | 2026-12-25  | D-031                                                                                        |
+| FC-17 | CI, architecture diagram, benchmark plan | review | Claude Code (integration) | FC-16                      | current workspace | 2026-12-25  | Uncommitted; awaiting operator review                                                        |
 
 ## Integration Gates
 
@@ -53,6 +54,14 @@ This is the shared execution board. Update it when claiming, handing off, blocki
 ## Handoff Log
 
 Add newest entries first.
+
+### 2026-12-25 — FC-17 CI, architecture diagram, and benchmark plan
+
+- **Status:** review. Added a GitHub Actions workflow that runs `pnpm check` on pushes and pull requests, a README architecture diagram and CI badge, a new package description, and a benchmark plan.
+- **Files:** `.github/workflows/ci.yml`, `README.md`, `package.json`, `docs/benchmark.md`, and this board.
+- **Verification:** the committed code passed install, format, lint, typecheck, 220 tests, and build in a clean `node:24` Linux container. The workflow itself has not run on GitHub.
+- **Decisions:** none.
+- **Follow-up:** record a real demo and run the benchmark. In the local task database, the three real tasks that entered a repair revision all ended `blocked`, so a successful real repair has not been shown yet.
 
 ### 2026-12-25 — FC-16 rename to Factory Dust
 

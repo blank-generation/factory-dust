@@ -1,11 +1,28 @@
 # Factory Dust
 
-Factory Dust runs coding tasks on a small local model, supervised by a frontier model. You submit an objective; it returns a verified, reviewed change in a separate Git worktree, leaving your checkout untouched.
+[![CI](https://github.com/blank-generation/factory-dust/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/blank-generation/factory-dust/actions/workflows/ci.yml)
+
+A local-first coding agent orchestrator that combines frontier model planning and review with local model execution, automated verification and persistent task state.
+
+You submit an objective; it returns a verified, reviewed change in a separate Git worktree, leaving your checkout untouched.
 
 1. A **frontier model** plans the task.
 2. A **local model** (for example, one served by LM Studio) edits code through a few policy-checked tools. It has no shell.
 3. **Your own commands**, such as tests or linters, verify the result. A task cannot complete unless they all pass.
 4. A **frontier model** reviews the full diff. Rejected work goes back for repair, up to a fixed limit.
+
+```mermaid
+flowchart TD
+    you(["You: web UI, CLI or HTTP API"]) -->|objective| plan
+    plan["Plan<br/>frontier model"] --> work["Edit code<br/>local model, limited tools"]
+    work --> verify{"Verify<br/>your commands"}
+    verify -->|fail| work
+    verify -->|pass| review{"Review the diff<br/>frontier model"}
+    review -->|changes requested| work
+    review -->|approved| done(["Reviewed change in its own Git worktree"])
+```
+
+The orchestrator, not a model, controls each step, along with permissions and budgets. If repairs run out, the task stops as blocked.
 
 Tasks, events, tool calls and verification results are stored in SQLite, and tasks interrupted by a crash can resume.
 
@@ -90,6 +107,7 @@ When a task completes, its status includes the worktree path. Inspect the change
 
 - [Runbook](docs/runbook.md): configuration, recovery, limitations and troubleshooting
 - [CLI](docs/cli.md) and [HTTP API](docs/http-api.md)
+- [Benchmark plan](docs/benchmark.md): how the local-worker approach will be tested against frontier-only execution
 - [Decision log](docs/DECISIONS.md) and [backlog](docs/BACKLOG.md)
 
 ## Development

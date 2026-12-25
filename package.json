@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
-  "description": "Local-first agent orchestration with frontier-model supervision",
+  "description": "A local-first coding agent orchestrator that combines frontier model planning and review with local model execution, automated verification and persistent task state.",
   "type": "module",
   "packageManager": "pnpm@11.25.0",
   "engines": {
