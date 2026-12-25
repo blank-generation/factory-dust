@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.factory/
+factory.policy.json
+coverage/
+data/*.db
+data/*.db-*
+/data/sandbox-repo/
+/data/worktrees/
+dist/
+node_modules/
+*.log

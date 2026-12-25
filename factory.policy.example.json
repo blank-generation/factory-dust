@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "worktreeRoot": "/absolute/path/to/factory-worktrees",
+  "defaultBudgets": {
+    "maxRevisions": 3,
+    "maxModelTurnsPerRole": 20,
+    "maxToolCallsPerTurn": 20,
+    "modelTimeoutMs": 120000,
+    "toolTimeoutMs": 120000,
+    "taskTimeoutMs": 1800000,
+    "maxFileBytes": 1000000,
+    "maxOutputBytes": 1000000,
+    "maxDiffBytes": 2000000
+  },
+  "recovery": {
+    "maxResumeAttempts": 1
+  },
+  "repositories": [
+    {
+      "root": "/absolute/path/to/trusted-repository",
+      "taskPolicy": {
+        "allowedTools": [
+          "read_file",
+          "write_file",
+          "search_files",
+          "run_verification",
+          "git_diff"
+        ],
+        "readablePaths": ["src", "test"],
+        "writablePaths": ["src", "test"],
+        "deniedPaths": [".env", ".git", "secrets"],
+        "writableExtensions": [".ts", ".json", ".md"],
+        "verificationCommands": [
+          {
+            "name": "check",
+            "executable": "pnpm",
+            "args": ["check"],
+            "timeoutMs": 120000,
+            "inheritEnvironment": ["HOME", "PATH", "TMPDIR"],
+            "fixedEnvironment": {
+              "CI": "1"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
