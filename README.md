@@ -16,6 +16,34 @@ Tasks, events, tool calls and verification results are stored in SQLite, and tas
 
 **Status:** experimental v0.1. It runs one task at a time, and its interfaces may change.
 
+## Vision
+
+The goal is a local-first software factory: you say "fix issue #312", from wherever you are, and it is planned, built, tested, reviewed and revised without you prompting each step. It should feel like supervising a small engineering team rather than chatting with individual models.
+
+> Local models do volume work. Frontier models do high-value reasoning.
+
+Small local models don't need to match frontier models. With enough structure around them, they should be able to handle most routine work reliably, at a fraction of the cost. You step in when requirements are unclear, the risk is high, approval is needed, or local attempts keep failing.
+
+A few principles guide the design:
+
+- **Local-first, not local-only.** Use a frontier model when it costs less than a weak model's retries.
+- **The system owns state.** Models propose; the orchestrator controls permissions, budgets and completion.
+- **Models are replaceable.** No workflow should depend on one model, vendor or agent framework.
+- **Every meaningful action is recorded.** You should be able to see what happened, and why.
+- **Reliability before scale.** A demo that succeeds once is theatre. A workflow that succeeds repeatedly is infrastructure.
+
+### Where it's heading
+
+Today, Factory Dust is the first piece: one planner, one local worker and one reviewer, working on one task at a time. The rough order from here:
+
+1. **Reliability and safety:** process sandboxing, and cost and model metrics
+2. **Remote control:** submit tasks, get updates and approve risky actions from a messaging app
+3. **Dashboard:** task history, model usage, costs and failures in one place
+4. **Specialized workers:** several local models, with each task routed by difficulty and past success
+5. **Dedicated hardware:** local inference on its own machine instead of a laptop
+
+These are plans, not promises. The [project vision document](docs/local-ai-hybrid-software-factory-project.md) has the full picture.
+
 ## Requirements
 
 - Node.js 24 and Corepack-enabled pnpm
